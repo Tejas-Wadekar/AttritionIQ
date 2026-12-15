@@ -62,3 +62,12 @@ python src/paper_aggregate_v2.py                 # tables + figure -> paper/tabl
 cd paper && latexmk -pdf main.tex                # needs IEEEtran (Overleaf / TeX Live)
 ```
 Note: `app/main.py` additions (explainer parameter, `/risk-curve`) and the Docker/DB stack were not executed in the authoring sandbox; run `make test` and `docker compose up --build` to verify.
+
+---
+## Web front end (v3)
+A responsive single-page UI is in `web/index.html` (sources in `frontend/`). When the API runs, open **`/ui`** on the same URL
+(e.g. `https://your-api.onrender.com/ui/`) — `/` redirects there. First open **Settings** and enter the API key.
+- Pages: Dashboard, High-risk, Employees (detail with explanation, actions, risk curve, tasks), Quick predict, Import CSV, Fairness.
+- **Demo mode** (Settings) runs on 160 built-in employees scored by the real model, with no API needed.
+- Hosting it separately (Netlify, GitHub Pages, Render Static Site): upload `web/index.html`, set the API URL in Settings, and set `CORS_ORIGINS` on the API to the UI's URL.
+- Rebuild after editing `frontend/index.template.html`: `python frontend/build.py`.
